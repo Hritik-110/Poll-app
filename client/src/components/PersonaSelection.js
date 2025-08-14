@@ -1,59 +1,180 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { BookOpen, Users, Sparkles, ArrowRight } from 'lucide-react';
 
 const PersonaSelection = ({ onSelect }) => {
+  const [hoveredCard, setHoveredCard] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
+
+  const handleCardClick = (persona) => {
+    setSelectedCard(persona);
+    setTimeout(() => {
+      onSelect(persona);
+    }, 500);
+  };
+
   return (
-    <div className="min-h-screen bg-figma-bgPrimary flex items-center justify-center px-4">
-      <div className="w-full max-w-4xl">
-        <div className="bg-figma-bgSecondary rounded-2xl shadow-lg p-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-4 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
+      </div>
+
+      {/* Floating Particles */}
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-2 h-2 bg-white rounded-full opacity-30 animate-ping"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${2 + Math.random() * 2}s`
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="w-full max-w-5xl relative z-10">
+        <div className="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-8 md:p-12 border border-white/20">
           {/* Header Section */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-figma-textPrimary mb-4">Welcome to PulseVote</h1>
-            <p className="text-lg text-figma-textSecondary">
-              Choose how you want to participate in live questions and instant results
+          <div className="text-center mb-12">
+            <div className="flex justify-center mb-6">
+              <div className="relative">
+                <Sparkles className="w-12 h-12 text-yellow-400 animate-spin" />
+                <div className="absolute inset-0 w-12 h-12 bg-yellow-400 rounded-full filter blur-lg opacity-50 animate-pulse"></div>
+              </div>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent mb-6 animate-pulse">
+              Welcome to Poll App
+            </h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+              Choose your role and dive into the world of interactive polling with 
+              <span className="text-purple-400 font-semibold"> real-time results</span> and 
+              <span className="text-blue-400 font-semibold"> instant engagement</span>
             </p>
           </div>
 
           {/* Role Selection Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Teacher Card */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+            {/* Instructor Card */}
             <div 
-              onClick={() => onSelect('teacher')}
-              className="group cursor-pointer bg-figma-bgSecondary border-2 border-figma-borderLight rounded-xl p-8 hover:border-figma-buttonPrimary hover:shadow-lg transition-all duration-300"
+              onClick={() => handleCardClick('teacher')}
+              onMouseEnter={() => setHoveredCard('teacher')}
+              onMouseLeave={() => setHoveredCard(null)}
+              className={`group cursor-pointer relative overflow-hidden bg-gradient-to-br from-blue-500/20 to-purple-600/20 backdrop-blur-lg rounded-2xl p-8 border-2 transition-all duration-500 transform hover:scale-105 ${
+                selectedCard === 'teacher' ? 'animate-pulse scale-105' :
+                hoveredCard === 'teacher' 
+                  ? 'border-blue-400 shadow-2xl shadow-blue-500/25 -translate-y-2' 
+                  : 'border-white/20 hover:border-blue-400/50'
+              }`}
             >
-              <div className="text-center">
-                {/* Teacher Icon */}
-                <div className="w-20 h-20 bg-figma-buttonPrimary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-10 h-10 text-figma-textWhite" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
+              {/* Animated Background Gradient */}
+              <div className={`absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-600/10 transition-opacity duration-500 ${
+                hoveredCard === 'teacher' ? 'opacity-100' : 'opacity-0'
+              }`}></div>
+
+              <div className="relative text-center">
+                {/* Icon Container */}
+                <div className={`w-24 h-24 mx-auto mb-8 rounded-2xl bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center transition-all duration-500 ${
+                  hoveredCard === 'teacher' ? 'rotate-12 scale-110' : 'rotate-0 scale-100'
+                }`}>
+                  <BookOpen className="w-12 h-12 text-white" />
+                  {hoveredCard === 'teacher' && (
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl animate-ping opacity-75"></div>
+                  )}
                 </div>
                 
-                <h2 className="text-2xl font-bold text-figma-textPrimary mb-3">Instructor</h2>
-                <p className="text-figma-textSecondary leading-relaxed">
-                  Launch questions, track engagement, and manage your session in real time
+                <h2 className="text-3xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors duration-300">
+                  Teacher
+                </h2>
+                <p className="text-gray-300 text-lg leading-relaxed mb-6 group-hover:text-gray-100 transition-colors duration-300">
+                  Create compelling questions, monitor real-time engagement, and guide dynamic learning experiences
                 </p>
+
+                {/* Feature Pills */}
+                <div className="flex flex-wrap gap-2 justify-center mb-6">
+                  {['Real-time Analytics', 'Question Builder', 'Live Controls'].map((feature, index) => (
+                    <span key={index} className={`px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm border border-blue-400/30 transition-all duration-300 ${
+                      hoveredCard === 'teacher' ? 'bg-blue-500/30 border-blue-400/50' : ''
+                    }`}>
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Arrow Indicator */}
+                <div className={`transition-all duration-300 ${
+                  hoveredCard === 'teacher' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
+                }`}>
+                  <ArrowRight className="w-6 h-6 text-blue-400 mx-auto" />
+                </div>
               </div>
             </div>
 
-            {/* Student Card */}
+            {/* Participant Card */}
             <div 
-              onClick={() => onSelect('student')}
-              className="group cursor-pointer bg-figma-bgSecondary border-2 border-figma-borderLight rounded-xl p-8 hover:border-figma-buttonSecondary hover:shadow-lg transition-all duration-300"
+              onClick={() => handleCardClick('student')}
+              onMouseEnter={() => setHoveredCard('student')}
+              onMouseLeave={() => setHoveredCard(null)}
+              className={`group cursor-pointer relative overflow-hidden bg-gradient-to-br from-pink-500/20 to-orange-500/20 backdrop-blur-lg rounded-2xl p-8 border-2 transition-all duration-500 transform hover:scale-105 ${
+                selectedCard === 'student' ? 'animate-pulse scale-105' :
+                hoveredCard === 'student' 
+                  ? 'border-pink-400 shadow-2xl shadow-pink-500/25 -translate-y-2' 
+                  : 'border-white/20 hover:border-pink-400/50'
+              }`}
             >
-              <div className="text-center">
-                {/* Student Icon */}
-                <div className="w-20 h-20 bg-figma-buttonSecondary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-10 h-10 text-figma-textWhite" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
+              {/* Animated Background Gradient */}
+              <div className={`absolute inset-0 bg-gradient-to-r from-pink-500/10 to-orange-500/10 transition-opacity duration-500 ${
+                hoveredCard === 'student' ? 'opacity-100' : 'opacity-0'
+              }`}></div>
+
+              <div className="relative text-center">
+                {/* Icon Container */}
+                <div className={`w-24 h-24 mx-auto mb-8 rounded-2xl bg-gradient-to-r from-pink-500 to-orange-500 flex items-center justify-center transition-all duration-500 ${
+                  hoveredCard === 'student' ? 'rotate-12 scale-110' : 'rotate-0 scale-100'
+                }`}>
+                  <Users className="w-12 h-12 text-white" />
+                  {hoveredCard === 'student' && (
+                    <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-orange-500 rounded-2xl animate-ping opacity-75"></div>
+                  )}
                 </div>
                 
-                <h2 className="text-2xl font-bold text-figma-textPrimary mb-3">Participant</h2>
-                <p className="text-figma-textSecondary leading-relaxed">
-                  Submit answers, see results move live, and join the discussion
+                <h2 className="text-3xl font-bold text-white mb-4 group-hover:text-pink-400 transition-colors duration-300">
+                  Student
+                </h2>
+                <p className="text-gray-300 text-lg leading-relaxed mb-6 group-hover:text-gray-100 transition-colors duration-300">
+                  Engage with interactive polls, see live results unfold, and be part of the collective intelligence
                 </p>
+
+                {/* Feature Pills */}
+                <div className="flex flex-wrap gap-2 justify-center mb-6">
+                  {['Instant Voting', 'Live Results', 'Interactive UI'].map((feature, index) => (
+                    <span key={index} className={`px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full text-sm border border-pink-400/30 transition-all duration-300 ${
+                      hoveredCard === 'student' ? 'bg-pink-500/30 border-pink-400/50' : ''
+                    }`}>
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Arrow Indicator */}
+                <div className={`transition-all duration-300 ${
+                  hoveredCard === 'student' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
+                }`}>
+                  <ArrowRight className="w-6 h-6 text-pink-400 mx-auto" />
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="text-center mt-12">
+            <p className="text-gray-400 text-sm">
+              Ready to transform your polling experience? Select your role above to get started.
+            </p>
           </div>
         </div>
       </div>
@@ -62,4 +183,3 @@ const PersonaSelection = ({ onSelect }) => {
 };
 
 export default PersonaSelection;
-
