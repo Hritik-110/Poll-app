@@ -2,7 +2,6 @@ const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');
 const cors = require('cors');
-const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
@@ -13,8 +12,9 @@ const io = socketIo(server, {
     origin: [
       "http://localhost:3000", 
       "http://127.0.0.1:3000",
-      "https://your-frontend-domain.vercel.app", // Replace with your Vercel domain
-      "https://your-frontend-domain.netlify.app"  // Replace with your Netlify domain
+      "https://live-polling-system-egt7.onrender.com", // Your Render backend URL
+      "https://*.vercel.app", // Allow all Vercel domains
+      "https://*.netlify.app"  // Allow all Netlify domains
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
@@ -28,13 +28,13 @@ app.use(cors({
   origin: [
     "http://localhost:3000", 
     "http://127.0.0.1:3000",
-    "https://your-frontend-domain.vercel.app", // Replace with your Vercel domain
-    "https://your-frontend-domain.netlify.app"  // Replace with your Netlify domain
+    "https://live-polling-system-egt7.onrender.com", // Your Render backend URL
+    "https://*.vercel.app", // Allow all Vercel domains
+    "https://*.netlify.app"  // Allow all Netlify domains
   ],
   credentials: true
 }));
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../client/build')));
 
 // Store active polls, completed polls, and students
 let activePoll = null;
@@ -300,9 +300,13 @@ app.get('/api/poll-history', (req, res) => {
   res.json(completedPolls);
 });
 
-// Serve React app
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../client/build/index.html'));
+// Health check endpoint
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'PulseVote Backend Server',
+    status: 'running',
+    timestamp: new Date().toISOString()
+  });
 });
 
 const PORT = process.env.PORT || 5000;
